@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'service:mailing_recipients' %}">
+                Список сообщений
+            </a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ object.title }}</li>
+        </ol>
+    </nav>
+</div>
+<div class="container">
+    <div class="row text-center">
+        <div class="col-3">
+        </div>
+        <div class="col-6">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{ object.title }}</h4>
+                </div>
+                <div class="card-body d-grid gap-2">
+                    <p class="card-text text-start">Тело письма:</p>
+                    <p class="card-text text-start">{{ object.body }}</p>
+                    {% if user == object.owner %}
+                    <a class="btn btn-primary"
+                       href="{% url 'service:message_update' object.pk %}">Редактировать</a>
+                    <a class="btn btn-danger"
+                           href="{% url 'service:message_confirm_delete' object.pk %}">Удалить
+                    </a>
+                    {% endif %}
+                    <a class="btn btn-secondary" href="{% url 'service:messages' %}">Вернуться назад</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+        </div>
+    </div>
+</div>
+{% endblock %}

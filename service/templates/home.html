@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Сервис управления рассылками</h1>
+    <p class="lead">Рассылки для информирования и привлечения</p>
+</div>
+
+<div class="container">
+    {% if user.is_authenticated %}
+    <p class="card-text">Количество всех рассылок: {{ count_newsletters }}</p>
+    <p class="card-text">Количество активных рассылок: {{ count_active_newsletters }}</p>
+    <p class="card-text">Количество уникальных получателей: {{ count_unique_recipients }}</p>
+    {% else %}
+    <p class="card-text">Пожалуйста, авторизуйтесь на сайте.</p>
+    {% endif %}
+</div>
+{% endblock %}
