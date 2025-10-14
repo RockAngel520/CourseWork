@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'service:attempted_mailings' %}">
+                Список попыток рассылок
+            </a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ object.newsletter }} - {{ object.status }}</li>
+        </ol>
+    </nav>
+</div>
+<div class="container">
+    <div class="row text-center">
+        <div class="col-3">
+        </div>
+        <div class="col-6">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{ object.newsletter }}</h4>
+                </div>
+                <div class="card-body d-grid gap-2">
+                    <p class="card-text text-start">Дата и время попытки: {{ object.attempted_at }}</p>
+                    <p class="card-text text-start">Статус: {{ object.status }}</p>
+                    {% if object.mail_response %}
+                    <p class="card-text text-start">Ответ почтового сервера: {{ object.mail_response }}</p>
+                    {% endif %}
+                    <a class="btn btn-secondary" href="{% url 'service:attempted_mailings' %}">Вернуться назад</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+        </div>
+    </div>
+</div>
+{% endblock %}
